@@ -7,6 +7,7 @@ const tampilanSkorTertinggi = document.getElementById('skorTertinggi');
 const pesanGameOver = document.getElementById('pesanGameOver');
 const tombolMulaiUlang = document.getElementById('tombolMulaiUlang');
 
+
 let skor = 0;
 let waktuSisa = 15; 
 let skorTertinggi = 0;
@@ -25,10 +26,11 @@ function mulaiPermainan() {
     tampilanSkor.textContent = skor;
     tampilanWaktu.textContent = waktuSisa;
     pesanGameOver.classList.add('sembunyi'); 
-    target.classList.remove('sembunyi');
+    target.classList.remove('sembunyi'); 
     
     pindahkanTarget();
 
+    clearInterval(timerInterval); 
     timerInterval = setInterval(kurangiWaktu, 1000); 
 }
 
@@ -43,7 +45,7 @@ function kurangiWaktu() {
 
 function akhirPermainan() {
     permainanAktif = false;
-    clearInterval(timerInterval);
+    clearInterval(timerInterval); 
 
     target.classList.add('sembunyi');
     pesanGameOver.classList.remove('sembunyi');
